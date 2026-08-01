@@ -40,6 +40,8 @@ public class PlayerMovement : MonoBehaviour
         }
 
         animator.SetBool("IsMoving", moveInput != Vector2.zero);
+        animator.SetFloat("LastVertical", lastDirection.y);
+        animator.SetFloat("LastHorizontal", lastDirection.x);
 
     }
 }

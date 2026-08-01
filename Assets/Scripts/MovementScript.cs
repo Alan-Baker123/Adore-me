@@ -7,11 +7,14 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private Vector2 moveInput;
+    private Animator animator;
+    private Vector2 lastDirection = Vector2.down;
 
     private void Awake()
     {
         // Get the Rigidbody2D component attached to the player
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponentInChildren<Animator>();
     }
 
     // This method is called by the Player Input component
@@ -25,5 +28,18 @@ public class PlayerMovement : MonoBehaviour
     {
         // Apply velocity to the Rigidbody2D for smooth, physics-based movement
         rb.linearVelocity = new Vector2(moveInput.x * moveSpeed, moveInput.y * moveSpeed);
+
+        if (moveInput != Vector2.zero)
+        {
+
+            lastDirection = moveInput;
+
+            animator.SetFloat("Horizontal", moveInput.x);
+            animator.SetFloat("Vertical", moveInput.y);
+
+        }
+
+        animator.SetBool("IsMoving", moveInput != Vector2.zero);
+
     }
 }
